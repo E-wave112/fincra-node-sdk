@@ -711,8 +711,22 @@ const fetchCustomer = await fincra.payouts.fetchCustomerPayout(
 This method lets you view a list of banks and mobile money wallet providers, together with their details such as code, swiftCode, and Bic.
 
 ```ts
+// Using default parameters (NGN, NG)
 const banks = await fincra.payouts.listBanks();
+
+// With explicit parameters
+const banksNGN = await fincra.payouts.listBanks({ currency: 'NGN', country: 'NG' });
+
+// With different currency and country
+const banksUSD = await fincra.payouts.listBanks({ currency: 'USD', country: 'US' });
 ```
+
+#### Parameters Supported
+
+| **Parameters** | **Data type** | **Required** | **Description**                                                                 | **Default** |
+| -------------- | ------------- | ------------ | ------------------------------------------------------------------------------- | ----------- |
+| `currency`     | string        | false        | The currency code for which to retrieve banks (e.g., 'NGN', 'USD', 'EUR').      | 'NGN'       |
+| `country`      | string        | false        | The country code for which to retrieve banks (ISO 3166-1 alpha-2, e.g., 'NG'). | 'NG'        |
 
 ### 7. Quotes
 

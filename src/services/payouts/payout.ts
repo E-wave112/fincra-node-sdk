@@ -99,12 +99,18 @@ export class Payout extends FincraCore {
 
   /**
    * This method retrieve a list of banks supported by fincra to process payments
+   * @param params Query parameters for currency and country
    * @returns A list of banks
    */
-  public async listBanks() {
+  public async listBanks(
+    params?: { currency?: string; country?: string }
+  ) {
+    const { currency = 'NGN', country = 'NG' } = params ?? {};
     try {
       const request = this.getBaseUrl();
-      const response = await request.get(`/core/banks?currency=NGN&country=NG`);
+      const response = await request.get('/core/banks', {
+        params: { currency, country },
+      });
       return response.data;
     } catch (error) {
       throw new BaseError({ message: handleErrors(error) });
